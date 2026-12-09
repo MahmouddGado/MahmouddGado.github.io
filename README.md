@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mahmoud Gado: portfolio
 
-## Getting Started
+Source of [mahmouddgado.github.io](https://mahmouddgado.github.io). A static Next.js site, published to GitHub Pages by the workflow in `.github/workflows/deploy.yml` on every push to `main`.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static site in ./out
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Change the content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/data/site.ts`: every project, service, role, skill, lab link and contact detail.
+- `src/data/knowledge.ts`: what the chatbot knows. Each entry has the terms that trigger it, the answer and its sources.
+- `public/portrait-ai.jpg`, `public/Mahmoud-Gado-CV.pdf`: the portrait and the CV download.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Contact form
 
-## Learn More
+Without configuration the form opens the visitor's email app with the message filled in. To make it send directly, create a free access key at web3forms.com and add it as a repository variable named `WEB3FORMS_KEY` (Settings → Secrets and variables → Actions → Variables), then re-run the deploy.
 
-To learn more about Next.js, take a look at the following resources:
+## Chatbot
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The chat runs in the browser. `src/lib/agent.ts` matches a question against the entries in `knowledge.ts` and answers "I don't have that in my notes" when nothing matches. It is not an LLM.

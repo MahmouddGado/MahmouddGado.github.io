@@ -29,11 +29,11 @@ function Tags({ tags }: { tags: string[] }) {
 export function Services() {
   const { agents, rag, cards, deploy } = services;
   return (
-    <section id="services" className="bg-surface">
+    <section id="services">
       <div className="wrap section grid gap-14">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6" data-reveal>
           <div>
-            <p className="eyebrow"><span>02</span>Services</p>
+            <p className="eyebrow"><span>04</span>Services</p>
             <h2 className="h2 mt-4">What you can hire me for.</h2>
           </div>
           <p className="max-w-[400px] text-text-2">One engineer for the whole path: the model, the app around it, and the deployment into the systems you already run.</p>
@@ -55,12 +55,12 @@ export function Services() {
                   <span className="dots" aria-hidden="true"><i /><i /><i /></span>
                 </div>
                 <ol className="grid flex-1 content-around gap-3 px-4 py-4">
-                  {agentRun.map((s) => (
-                    <li key={s.label} className="flex items-center gap-3">
+                  {agentRun.map((s, i) => (
+                    <li key={s.label} className="run-step flex items-center gap-3" style={css({ "--at": `${i * 1.2}s` })}>
                       <Icon name={s.icon} size={16} className={s.kind === "LLM" ? "text-accent" : "text-text-2"} />
                       <span className="flex-1 text-sm">{s.label}</span>
                       {s.kind && <span className={`font-mono text-[10px] tracking-[0.08em] ${s.kind === "LLM" ? "text-accent" : "text-text-3"}`}>{s.kind}</span>}
-                      <Icon name="check" size={14} className="text-text-3" />
+                      <Icon name="check" size={14} className="run-check text-text-3" />
                     </li>
                   ))}
                 </ol>
@@ -120,7 +120,7 @@ export function Services() {
           </article>
         </div>
 
-        <div className="rounded-2xl border border-border bg-bg p-6 sm:p-10" data-reveal>
+        <div className="rounded-2xl border border-border bg-surface p-6 sm:p-10" data-reveal>
           <p className="mono">How a project runs</p>
           <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {processSteps.map((s) => (

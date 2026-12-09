@@ -6,6 +6,7 @@ export const contact = {
   email: "mahmoud.salama.gado@gmail.com",
   phone: "+20 127 686 6634",
   phoneHref: "tel:+201276866634",
+  whatsapp: "https://wa.me/201276866634",
   location: "Cairo, Egypt. Open to remote.",
   cv: "/Mahmoud-Gado-CV.pdf",
   github: "https://github.com/MahmouddGado",
@@ -16,6 +17,7 @@ export const contact = {
 
 export const nav = [
   { label: "Work", href: "#work" },
+  { label: "Plan", href: "#plan" },
   { label: "Services", href: "#services" },
   { label: "Experience", href: "#experience" },
   { label: "Lab", href: "#lab" },
@@ -346,3 +348,117 @@ export const openSource = [
 ];
 
 export const needOptions = ["AI agent", "RAG assistant", "ML model", "Mobile app", "Web system", "Something else"];
+
+// Why one engineer: the usual chain of vendors, and the same path with one owner.
+export const vendorChain = [
+  { who: "AI consultant", does: "builds a demo on sample data", gap: "Handoff. The workflow details are lost." },
+  { who: "Software agency", does: "builds the app around it", gap: "Handoff. A new contract and a new brief." },
+  { who: "Integrator", does: "connects your APIs and sign-in", gap: "Handoff. Nobody owns accuracy." },
+  { who: "DevOps team", does: "deploys code they did not write", gap: "" },
+];
+
+export const ownerLayers = [
+  { icon: "search", title: "Discover", text: "I sit with the people doing the work and map the real workflow, down to the API calls." },
+  { icon: "bot", title: "Model and agent", text: "LLM agents, RAG, OCR and ML models, proven on your own data." },
+  { icon: "smartphone", title: "Web and mobile app", text: "Next.js dashboards and Flutter apps for iOS and Android, in Arabic and English." },
+  { icon: "plug", title: "Integration", text: "Your databases, your APIs and your company sign-in with Entra ID." },
+  { icon: "rocket", title: "Deploy and support", text: "Tests, CI/CD and Docker. UAT, then production. I keep watching accuracy." },
+];
+
+// Planner: pick the closest problem, see the system and the shipped project that proves it.
+export type PlanLayer = { kind: "LLM" | "CODE" | "APP"; text: string };
+export type Plan = {
+  id: string;
+  icon: string;
+  label: string;
+  today: string;
+  build: string;
+  layers: PlanLayer[];
+  proof: string;
+  proofText: string;
+  stack: string[];
+  need: string;
+};
+
+export const plans: Plan[] = [
+  {
+    id: "inbox",
+    icon: "mail",
+    label: "Requests by mail and WhatsApp",
+    today: "People read every message, decide what it is and key it into a system by hand.",
+    build: "An agent that reads, classifies, checks approvals, acts through your APIs and replies.",
+    layers: [
+      { kind: "LLM", text: "Classify the request and extract the data" },
+      { kind: "CODE", text: "One fixed, tested function per request type" },
+      { kind: "APP", text: "Operator view with approvals and an audit trail" },
+    ],
+    proof: "OMS Mail Agent",
+    proofText: "26 request types documented and 22 built end to end at Damen E-Payment, over mail and WhatsApp.",
+    stack: ["Next.js", "TypeScript", "LLM API", "REST", "Docker"],
+    need: "AI agent",
+  },
+  {
+    id: "docs",
+    icon: "file-text",
+    label: "Answers buried in documents",
+    today: "Staff ask HR and policy questions, and someone searches PDFs to answer them.",
+    build: "A RAG assistant that answers from your own documents and shows its sources.",
+    layers: [
+      { kind: "LLM", text: "Retrieval and answers with sources" },
+      { kind: "CODE", text: "Evaluation, so you know how accurate it is" },
+      { kind: "APP", text: "Chat inside the tools your team already uses" },
+    ],
+    proof: "SANS Support Assistant",
+    proofText: "A knowledge assistant that answers HR and policy questions from internal documents.",
+    stack: ["RAG", "Gemini", "Evaluation"],
+    need: "RAG assistant",
+  },
+  {
+    id: "sheets",
+    icon: "layout-dashboard",
+    label: "Operations run on spreadsheets",
+    today: "Critical records live in shared sheets with no roles, no history and manual closing.",
+    build: "A web system with roles, a change history nobody can edit, and Excel import and export.",
+    layers: [
+      { kind: "APP", text: "Dashboards with an Arabic right-to-left interface" },
+      { kind: "CODE", text: "Streaming Excel pipelines and check reports" },
+      { kind: "CODE", text: "PostgreSQL, Playwright tests and CI/CD" },
+    ],
+    proof: "Machine Custody System",
+    proofText: "42K payment machines and 36 holders moved off Google Sheets. Designed, built and deployed alone.",
+    stack: ["Next.js 16", "PostgreSQL", "Playwright"],
+    need: "Web system",
+  },
+  {
+    id: "field",
+    icon: "smartphone",
+    label: "Teams working in the field",
+    today: "Officers report visits by phone and chat, and managers cannot see what happened.",
+    build: "A mobile app for iOS and Android with a live dashboard for team leaders.",
+    layers: [
+      { kind: "APP", text: "Flutter app with visit logging and photo evidence" },
+      { kind: "CODE", text: "FastAPI backend with live chat" },
+      { kind: "APP", text: "Team-leader dashboard" },
+    ],
+    proof: "Late Loan Collection",
+    proofText: "A field app for loan officers with visit logging, photo evidence, a team-leader dashboard and live chat.",
+    stack: ["Flutter", "FastAPI"],
+    need: "Mobile app",
+  },
+  {
+    id: "checks",
+    icon: "scan-search",
+    label: "Compliance checks by hand",
+    today: "Staff look up people and companies across several lists, one at a time.",
+    build: "One screening tool that checks your database and the sanctions lists together.",
+    layers: [
+      { kind: "LLM", text: "AI-powered OCR on documents" },
+      { kind: "CODE", text: "Database and local lists screened at the same time" },
+      { kind: "APP", text: "A full audit log of every search" },
+    ],
+    proof: "AML Sanctions Screening",
+    proofText: "Screens people and entities against a production banking database and locally managed sanctions lists.",
+    stack: ["FastAPI", "React 19", "Oracle", "OCR"],
+    need: "Web system",
+  },
+];

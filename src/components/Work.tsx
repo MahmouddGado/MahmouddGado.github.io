@@ -46,7 +46,7 @@ export function Work() {
     <section id="work" className="wrap section">
       <div className="mb-12 flex flex-wrap items-end justify-between gap-x-12 gap-y-6" data-reveal>
         <div>
-          <p className="eyebrow"><span>01</span>Selected work</p>
+          <p className="eyebrow"><span>02</span>Selected work</p>
           <h2 className="h2 mt-4">In production, not in a demo.</h2>
         </div>
         <p className="max-w-[360px] text-[15px] text-text-2">Most of this is private company and client code, so each project is described rather than linked.</p>

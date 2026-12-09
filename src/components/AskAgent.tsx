@@ -16,7 +16,7 @@ export function AskAgent() {
     <section id="ask" className="wrap grid items-center gap-12 pt-[clamp(64px,8vw,104px)] lg:grid-cols-[1fr_minmax(0,600px)] lg:gap-20">
       <div data-reveal>
         <p className="eyebrow">
-          <span>05</span>Ask the agent
+          <span>07</span>Ask the agent
         </p>
         <h2 className="h2 mt-4">Don&apos;t read the page. Ask it.</h2>
         <p className="mt-4 max-w-[500px] text-lg text-text-2">

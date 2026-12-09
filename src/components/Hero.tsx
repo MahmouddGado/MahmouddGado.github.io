@@ -38,7 +38,7 @@ export function Hero() {
 
             <h1 className="font-head text-[clamp(36px,4.3vw,68px)] font-semibold leading-[1.02] tracking-[-0.035em]">
               <span className="rise sm:block" style={css({ "--d": "80ms" })}>I turn slow, manual work </span>
-              <span className="rise sm:block" style={css({ "--d": "160ms" })}>into AI systems that</span>
+              <span className="rise sm:block" style={css({ "--d": "160ms" })}>into AI systems that </span>
               <span className="rise block text-accent" style={css({ "--d": "240ms" })}>run themselves.</span>
             </h1>
 

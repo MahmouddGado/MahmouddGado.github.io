@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { contact, needOptions } from "@/data/site";
+import { useEffect, useState } from "react";
+import { contact, needOptions, type Plan } from "@/data/site";
 import { Icon } from "./Icon";
 
 // With a Web3Forms access key the form sends straight to the inbox.
@@ -26,6 +26,16 @@ export function ContactForm() {
   const [values, setValues] = useState({ name: "", email: "", need: needOptions[0], message: "", company: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+
+  // The planner hands over the chosen problem, so the visitor doesn't type it twice.
+  useEffect(() => {
+    const onPlan = (e: Event) => {
+      const plan = (e as CustomEvent<Plan>).detail;
+      setValues((v) => ({ ...v, need: plan.need, message: v.message.trim() ? v.message : `Our problem: ${plan.label.toLowerCase()}. ${plan.today}\n\n` }));
+    };
+    window.addEventListener("plan-need", onPlan);
+    return () => window.removeEventListener("plan-need", onPlan);
+  }, []);
 
   const set = (k: keyof typeof values) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setValues((v) => ({ ...v, [k]: e.target.value }));

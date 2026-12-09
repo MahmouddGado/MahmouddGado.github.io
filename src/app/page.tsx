@@ -5,7 +5,9 @@ import { Experience, Lab } from "@/components/Experience";
 import { Hero } from "@/components/Hero";
 import { MotionRoot } from "@/components/MotionRoot";
 import { Nav } from "@/components/Nav";
+import { Planner } from "@/components/Planner";
 import { Services } from "@/components/Services";
+import { WhyOne } from "@/components/WhyOne";
 import { Work } from "@/components/Work";
 
 export default function Home() {
@@ -17,7 +19,9 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
+        <WhyOne />
         <Work />
+        <Planner />
         <Services />
         <Experience />
         <Lab />

@@ -8,7 +8,7 @@ export function Experience() {
     <section id="experience" className="wrap section grid items-start gap-12 xl:grid-cols-[1fr_minmax(0,500px)] xl:gap-20">
       <div>
         <div data-reveal>
-          <p className="eyebrow"><span>03</span>Experience</p>
+          <p className="eyebrow"><span>05</span>Experience</p>
           <h2 className="h2 mt-4">Close to the people who use it.</h2>
         </div>
         <ol className="mt-10">
@@ -56,7 +56,7 @@ export function Lab() {
       <div className="wrap section">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-6" data-reveal>
           <div>
-            <p className="eyebrow !text-ink-2"><span>04</span>The lab</p>
+            <p className="eyebrow !text-ink-2"><span>06</span>The lab</p>
             <h2 className="h2 mt-4">140+ public experiments.</h2>
           </div>
           <a href={contact.githubLab} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-ink px-[18px] py-3 font-mono text-[13px] text-text transition-transform hover:-translate-y-0.5">

@@ -128,6 +128,13 @@ body {
     transform: translateY(-3px);
     border-color: var(--color-text-3);
   }
+  /* Spotlight that follows the pointer (position set in MotionRoot). */
+  .card-lift {
+    background-image: radial-gradient(360px circle at var(--mx, -400px) var(--my, -400px), color-mix(in srgb, var(--color-accent) 9%, transparent), transparent 70%);
+  }
+  .glow {
+    box-shadow: 0 30px 90px -60px var(--color-accent);
+  }
 }
 
 /* Scroll reveal. Content stays visible when JavaScript is off. */
@@ -247,6 +254,129 @@ body {
   }
 }
 
+/* Rail: a packet that drops through the five layers one engineer owns */
+.rail {
+  position: relative;
+  padding-left: 30px;
+}
+.rail::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: color-mix(in srgb, var(--color-text-3) 45%, transparent);
+}
+.rail::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 14px var(--color-accent);
+  animation: rail-drop var(--loop, 5s) linear infinite;
+}
+@keyframes rail-drop {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  6%,
+  88% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    top: calc(100% - 11px);
+    opacity: 0;
+  }
+}
+.rail-step {
+  animation: rail-step var(--loop, 5s) linear infinite;
+  animation-delay: var(--at, 0s);
+}
+@keyframes rail-step {
+  0%,
+  30%,
+  100% {
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+  4% {
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+  }
+}
+
+/* agent.run(): each step is checked off in turn */
+.run-step {
+  animation: run-step 7.5s linear infinite;
+  animation-delay: var(--at, 0s);
+}
+@keyframes run-step {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  4%,
+  84% {
+    opacity: 1;
+  }
+}
+.run-check {
+  animation: run-check 7.5s linear infinite;
+  animation-delay: var(--at, 0s);
+}
+@keyframes run-check {
+  0%,
+  9%,
+  100% {
+    color: var(--color-text-3);
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  13%,
+  84% {
+    color: var(--color-accent);
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Planner: the answer swaps in when another problem is picked */
+.swap {
+  animation: swap 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Reading progress along the top edge, where the browser supports scroll timelines */
+@supports (animation-timeline: scroll()) {
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 2px;
+    z-index: 40;
+    background: var(--color-accent);
+    transform-origin: left;
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
 /* Agent orb and typing dots */
 .orb {
   position: relative;
@@ -322,7 +452,14 @@ body {
     opacity: 1;
     transform: none;
   }
-  .signal::after {
+  .signal::after,
+  .rail::after,
+  body::before {
     display: none;
+  }
+  .run-step,
+  .run-check {
+    opacity: 1;
+    transform: none;
   }
 }

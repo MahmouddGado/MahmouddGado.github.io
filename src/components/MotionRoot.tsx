@@ -44,6 +44,16 @@ export function MotionRoot() {
     reveals.forEach((el) => io.observe(el));
     counters.forEach((el) => io.observe(el));
 
+    // Cards light up under the pointer: the position feeds the .card-lift spotlight in globals.css.
+    const onMove = (e: PointerEvent) => {
+      const card = (e.target as HTMLElement | null)?.closest?.<HTMLElement>(".card-lift");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    document.addEventListener("pointermove", onMove, { passive: true });
+
     // A focused control must be visible at once, even inside a pending group.
     const onFocus = (e: FocusEvent) => {
       const host = (e.target as HTMLElement | null)?.closest?.("[data-reveal]");
@@ -54,6 +64,7 @@ export function MotionRoot() {
     return () => {
       io.disconnect();
       document.removeEventListener("focusin", onFocus);
+      document.removeEventListener("pointermove", onMove);
     };
   }, []);
 

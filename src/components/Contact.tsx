@@ -11,13 +11,24 @@ export function Contact() {
       <ShaderCanvas intensity={0.35} className="-z-10" />
       <div className="wrap grid items-start gap-12 py-[clamp(72px,8vw,112px)] xl:grid-cols-[1fr_minmax(0,580px)] xl:gap-20">
         <div data-reveal>
-          <p className="eyebrow"><span>06</span>Contact</p>
+          <p className="eyebrow"><span>08</span>Contact</p>
           <h2 className="mt-5 font-head text-[clamp(38px,5vw,60px)] font-semibold leading-[1.03] tracking-[-0.035em] [text-wrap:balance]">
             Got a process that eats your team&apos;s week?
           </h2>
           <p className="mt-5 max-w-[520px] text-lg text-text-2">
             Tell me what it is. I reply within two working days with questions, a rough plan and an honest view of whether AI is the right tool.
           </p>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={contact.whatsapp} target="_blank" rel="noreferrer" className="btn btn-primary max-sm:w-full">
+              <Icon name="message-circle" size={18} />
+              Message me on WhatsApp
+            </a>
+            <a href={`mailto:${contact.email}`} className="btn max-sm:w-full">
+              <Icon name="mail" size={18} />
+              Send an email
+            </a>
+          </div>
 
           <ul className="mt-10">
             <li className="grid grid-cols-[18px_1fr] items-center gap-x-4 gap-y-1 border-t border-border py-[18px] sm:grid-cols-[18px_180px_1fr]">

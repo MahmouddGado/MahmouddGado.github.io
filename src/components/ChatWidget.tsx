@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { starters } from "@/data/knowledge";
 import { ChatPanel, useChat } from "./Chat";
 
-// The floating chat in the bottom-right corner of every screen.
+// The floating chat in the bottom-right corner. On phones the launcher lives in MobileBar instead.
 export function ChatWidget() {
   const chat = useChat();
   const [open, setOpen] = useState(false);
@@ -21,6 +21,11 @@ export function ChatWidget() {
     };
   }, []);
 
+  // Lets the phone action bar step aside while the chat is open.
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-chat-open", open);
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -34,12 +39,17 @@ export function ChatWidget() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // "Ask AI" links elsewhere on the page open the widget.
+  // Question buttons elsewhere on the page open the widget and ask their question in it.
+  const { send } = chat;
   useEffect(() => {
-    const onOpen = () => setOpen(true);
+    const onOpen = (e: Event) => {
+      setOpen(true);
+      const question = (e as CustomEvent<string | undefined>).detail;
+      if (question) send(question);
+    };
     window.addEventListener("open-chat", onOpen);
     return () => window.removeEventListener("open-chat", onOpen);
-  }, []);
+  }, [send]);
 
   return (
     <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
@@ -59,7 +69,7 @@ export function ChatWidget() {
         </div>
       ) : (
         hint && (
-          <p className="rise rounded-xl rounded-br-sm border border-border bg-surface-2 px-4 py-3 text-sm shadow-[0_8px_24px_rgb(0_0_0/0.4)] max-sm:hidden">
+          <p className="rise rounded-xl rounded-br-sm border border-border bg-surface-2 px-4 py-3 text-sm shadow-[0_8px_24px_rgb(0_0_0/0.4)] max-md:hidden">
             Ask me anything about Mahmoud
           </p>
         )
@@ -70,10 +80,10 @@ export function ChatWidget() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open chat: ask AI about Mahmoud"
-          className="flex cursor-pointer items-center gap-2.5 rounded-full bg-accent p-2.5 font-semibold sm:pr-[18px] text-accent-ink shadow-[0_8px_24px_rgb(0_0_0/0.4)] transition-transform hover:-translate-y-0.5"
+          className="flex cursor-pointer items-center gap-2 rounded bg-accent px-3 py-2 text-sm font-semibold max-md:hidden text-accent-ink shadow-[0_8px_24px_rgb(0_0_0/0.4)] transition-transform hover:-translate-y-0.5"
         >
-          <span className="orb h-10 w-10 ring-2 ring-accent-ink/20" aria-hidden="true" />
-          <span className="max-sm:sr-only">Ask AI</span>
+          <span className="orb h-4 w-4" aria-hidden="true" />
+          <span>Ask AI</span>
         </button>
       )}
     </div>

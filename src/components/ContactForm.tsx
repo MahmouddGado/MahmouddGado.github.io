@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { contact, needOptions } from "@/data/site";
-import { Icon } from "./Icon";
 
 // With a Web3Forms access key the form sends straight to the inbox.
 // Without one it opens the visitor's email app with the message filled in.
@@ -75,11 +74,11 @@ export function ContactForm() {
     }
   };
 
-  const field = "w-full rounded-lg border bg-bg px-4 py-3 text-[15px] outline-none transition-colors placeholder:text-text-3 hover:border-text-3 focus-visible:border-accent focus-visible:ring-1 focus-visible:ring-accent";
+  const field = "w-full rounded border bg-bg px-4 py-3 text-[15px] outline-none transition-colors placeholder:text-text-3 hover:border-text-3 focus-visible:border-accent focus-visible:ring-1 focus-visible:ring-accent";
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-6 rounded-2xl border border-border bg-surface p-6 sm:p-9" data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
-      <h3 className="font-head text-[28px] font-semibold tracking-[-0.02em]">Start a project</h3>
+    <form onSubmit={submit} noValidate className="grid gap-5 rounded-2xl border border-border bg-surface p-[clamp(22px,3vw,36px)]" data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
+      <h3 className="font-head text-[26px] font-semibold">Start a project</h3>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-2">
@@ -100,7 +99,7 @@ export function ContactForm() {
           {needOptions.map((option) => (
             <label key={option} className="cursor-pointer">
               <input type="radio" name="need" value={option} checked={values.need === option} onChange={set("need")} className="peer sr-only" />
-              <span className="block rounded-lg border border-border bg-bg px-3.5 py-[9px] text-sm text-text-2 transition-colors hover:border-text-3 peer-checked:border-accent peer-checked:bg-accent peer-checked:font-semibold peer-checked:text-accent-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
+              <span className="block rounded border border-border px-3.5 py-[9px] text-sm font-medium text-text-2 transition-colors hover:border-text-3 peer-checked:border-accent peer-checked:bg-accent peer-checked:text-accent-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
                 {option}
               </span>
             </label>
@@ -110,7 +109,7 @@ export function ContactForm() {
 
       <div className="grid gap-2">
         <label htmlFor="cf-message" className="text-sm font-medium">Tell me about it</label>
-        <textarea id="cf-message" name="message" rows={5} value={values.message} onChange={set("message")} onBlur={blur("message")} placeholder="What takes too long today, and who does it?" aria-invalid={!!errors.message} aria-describedby={errors.message ? "cf-message-err" : undefined} className={`${field} min-h-[140px] resize-y leading-normal ${errors.message ? "border-danger" : "border-border"}`} />
+        <textarea id="cf-message" name="message" rows={4} value={values.message} onChange={set("message")} onBlur={blur("message")} placeholder="What takes too long today, and who does it?" aria-invalid={!!errors.message} aria-describedby={errors.message ? "cf-message-err" : undefined} className={`${field} resize-y leading-normal ${errors.message ? "border-danger" : "border-border"}`} />
         {errors.message && <p id="cf-message-err" className="text-[13px] text-danger">{errors.message}</p>}
       </div>
 
@@ -121,7 +120,6 @@ export function ContactForm() {
 
       <button type="submit" disabled={status.kind === "sending"} className="btn btn-primary h-[54px] w-full disabled:cursor-progress disabled:opacity-60">
         {status.kind === "sending" ? "Sending" : "Send message"}
-        <Icon name="send" size={18} />
       </button>
 
       <p role="status" className={status.text ? `rounded-lg border bg-surface-2 px-4 py-3.5 text-[15px] ${status.kind === "bad" ? "border-danger" : "border-accent"}` : "sr-only"}>

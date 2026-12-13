@@ -6,6 +6,7 @@ export const contact = {
   email: "mahmoud.salama.gado@gmail.com",
   phone: "+20 127 686 6634",
   phoneHref: "tel:+201276866634",
+  whatsapp: "https://wa.me/201276866634",
   location: "Cairo, Egypt. Open to remote.",
   cv: "/Mahmoud-Gado-CV.pdf",
   github: "https://github.com/MahmouddGado",
@@ -17,21 +18,20 @@ export const contact = {
 export const nav = [
   { label: "Work", href: "#work" },
   { label: "Services", href: "#services" },
-  { label: "Experience", href: "#experience" },
+  { label: "About", href: "#about" },
   { label: "Lab", href: "#lab" },
-  { label: "Open source", href: "#open-source" },
 ];
 
-export type Step = { icon: string; title: string; text: string; llm: boolean };
+export type Step = { title: string; text: string; llm: boolean };
 
 export const pipeline: Step[] = [
-  { icon: "mail", title: "Read", text: "Incoming mail from the operations team", llm: false },
-  { icon: "tags", title: "Classify", text: "One of 26 request types", llm: true },
-  { icon: "braces", title: "Extract", text: "Structured data from free text", llm: true },
-  { icon: "shield-check", title: "Approve", text: "Required approvals checked", llm: false },
-  { icon: "plug", title: "Execute", text: "One fixed function per request", llm: false },
-  { icon: "check-check", title: "Verify", text: "Result confirmed in the system", llm: false },
-  { icon: "send", title: "Reply", text: "Answer written to the sender", llm: true },
+  { title: "Read", text: "Incoming mail from the operations team", llm: false },
+  { title: "Classify", text: "One of 26 request types", llm: true },
+  { title: "Extract", text: "Structured data from free text", llm: true },
+  { title: "Approve", text: "Required approvals checked", llm: false },
+  { title: "Execute", text: "One fixed function per request", llm: false },
+  { title: "Verify", text: "Result confirmed in the system", llm: false },
+  { title: "Reply", text: "Answer written to the sender", llm: true },
 ];
 
 export const stats = [
@@ -41,25 +41,29 @@ export const stats = [
   { value: 170, suffix: "+", label: "repositories across two GitHub accounts and one org" },
 ];
 
-export const ticker = ["LLM agents", "RAG", "Evaluation", "NLP", "Computer vision", "OCR", "Automation"];
+export type Category = "ai" | "web" | "mobile";
+
+export const categories: { id: "all" | Category; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "ai", label: "AI & ML" },
+  { id: "web", label: "Web & automation" },
+  { id: "mobile", label: "Mobile" },
+];
 
 export type Project = {
   title: string;
   kind: string;
-  icon: string;
+  cat: Category;
   text: string;
   stack: string[];
   facts?: [string, string][];
-  size?: "big";
-  accent?: boolean;
 };
 
 export const projects: Project[] = [
   {
     title: "OMS Mail Agent",
     kind: "AI agent  ·  Damen E-Payment",
-    icon: "bot",
-    size: "big",
+    cat: "ai",
     text: "An LLM agent that handles the operations team's requests to the operations management system. It reads each mail, classifies it, extracts the data, checks approvals, calls the system APIs, verifies the result and replies. The LLM only classifies, extracts and writes. Every action that changes a system runs as fixed, deterministic code.",
     facts: [
       ["26", "request types documented"],
@@ -71,8 +75,7 @@ export const projects: Project[] = [
   {
     title: "Machine Custody System",
     kind: "Web system  ·  Sole developer",
-    icon: "hard-drive",
-    accent: true,
+    cat: "web",
     text: "Replaced the Google Sheets that tracked every payment machine: where it is, who holds it and its status. Roles, a non-editable history of every change, streaming Excel import and export, Arabic right-to-left interface.",
     facts: [
       ["42K", "machines"],
@@ -83,42 +86,42 @@ export const projects: Project[] = [
   {
     title: "Skyte",
     kind: "Flutter  ·  Saudi Arabia",
-    icon: "smartphone",
+    cat: "mobile",
     text: "A platform to browse, buy and activate SIM cards and eSIMs from Saudi operators. I built the eSIM store and provisioning flow, checkout, OTP sign-up, notifications and the iOS and Android release setup.",
     stack: ["Flutter", "Supabase", "Moyasar", "Paymob"],
   },
   {
     title: "Monthly Closing",
     kind: "Fintech automation",
-    icon: "calculator",
+    cat: "web",
     text: "Automates the Financial Operations monthly closing sheet: sales, commission tiers, biller rebates and net revenue per aggregator and service, with a check report that explains every difference.",
     stack: ["Python", "Excel pipelines", "CI/CD"],
   },
   {
     title: "AML Sanctions Screening",
     kind: "Compliance  ·  Full stack",
-    icon: "scan-search",
+    cat: "ai",
     text: "Screens people and entities against a production banking database and locally managed sanctions lists at the same time, with AI-powered OCR and a full audit log.",
     stack: ["FastAPI", "React 19", "Oracle", "OCR"],
   },
   {
     title: "Outlook AI Assistant",
     kind: "LLM app  ·  Microsoft Graph",
-    icon: "inbox",
+    cat: "ai",
     text: "Sign in with Microsoft, open a thread and get a summary, action items and a recommended reply. Refine it by chat. Nothing is sent without an explicit click.",
     stack: ["Next.js", "Entra ID", "Graph API"],
   },
   {
     title: "Gado Ride",
     kind: "Product  ·  In progress",
-    icon: "bus",
+    cat: "mobile",
     text: "A shared commuter bus platform from villages to Cairo. Passengers book a seat, pay by transfer or wallet and follow the bus live. Drivers stream GPS every 5 seconds.",
     stack: ["Flutter", "Cubit", "Clean Architecture"],
   },
   {
     title: "Arabic & English Lip-Reading",
     kind: "Deep learning  ·  Graduation project",
-    icon: "scan-face",
+    cat: "ai",
     text: "Predicts spoken text from silent video by analysing lip movement in two languages, trained with CNN-RNN models for accessibility use cases.",
     stack: ["Python", "CNN-RNN", "Computer vision"],
   },
@@ -157,58 +160,38 @@ export const moreWork = [
   },
 ];
 
-export const agentRun = [
-  { icon: "mail", label: "Request received", kind: "" },
-  { icon: "tags", label: "Classified", kind: "LLM" },
-  { icon: "shield-check", label: "Approvals checked", kind: "CODE" },
-  { icon: "plug", label: "System updated", kind: "CODE" },
-  { icon: "send", label: "Reply sent", kind: "LLM" },
-];
-
-export const services = {
-  agents: {
+export const services = [
+  {
+    n: "01",
     title: "AI agents and workflow automation",
     text: "Agents that read mail, documents and chats, then act on your systems through APIs, with approvals and an audit trail built in.",
-    tags: ["LLM agents", "Tool calling", "Approvals", "Audit trail"],
   },
-  rag: {
+  {
+    n: "02",
     title: "RAG and LLM applications",
     text: "Knowledge assistants that answer from your own documents, with evaluation so you know how accurate they are.",
-    flow: [
-      { icon: "file-text", label: "Your documents" },
-      { icon: "search", label: "Retrieval" },
-      { icon: "sparkles", label: "Answer with sources" },
-    ],
   },
-  cards: [
-    {
-      n: "03",
-      icon: "brain-circuit",
-      title: "Machine learning models and APIs",
-      text: "Classification, prediction, NLP and computer vision models trained on your data, served behind a REST API.",
-      tags: ["NLP", "Vision", "OCR", "REST API"],
-    },
-    {
-      n: "04",
-      icon: "smartphone",
-      title: "Flutter mobile apps",
-      text: "iOS and Android from one codebase, with payments, push notifications, and Arabic and English.",
-      tags: ["iOS", "Android", "Payments", "AR / EN"],
-    },
-    {
-      n: "05",
-      icon: "layout-dashboard",
-      title: "Full-stack web systems",
-      text: "Internal tools and dashboards with roles, change history, Excel import and export, and right-to-left interfaces.",
-      tags: ["Roles", "History", "Excel", "RTL"],
-    },
-  ],
-  deploy: {
+  {
+    n: "03",
+    title: "Machine learning models and APIs",
+    text: "Classification, prediction, NLP and computer vision models trained on your data, served behind a REST API.",
+  },
+  {
+    n: "04",
+    title: "Flutter mobile apps",
+    text: "iOS and Android from one codebase, with payments, push notifications, and Arabic and English.",
+  },
+  {
+    n: "05",
+    title: "Full-stack web systems",
+    text: "Internal tools and dashboards with roles, change history, Excel import and export, and right-to-left interfaces.",
+  },
+  {
+    n: "06",
     title: "Integration and deployment",
     text: "Into the databases, APIs and sign-in you already have, all the way to production.",
-    stages: ["Your APIs", "Entra ID SSO", "Docker", "CI/CD", "Tests", "UAT", "Production"],
   },
-};
+];
 
 export const processSteps = [
   { n: "01", title: "Discover", text: "I sit with the people who do the work and write down the real workflow, down to the API calls." },
@@ -346,3 +329,10 @@ export const openSource = [
 ];
 
 export const needOptions = ["AI agent", "RAG assistant", "ML model", "Mobile app", "Web system", "Something else"];
+
+export const questions = [
+  "What has he shipped to production?",
+  "Can he build a RAG assistant for our documents?",
+  "Which stacks does he work in?",
+  "Is he open to remote work?",
+];

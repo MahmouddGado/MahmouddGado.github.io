@@ -18,7 +18,7 @@ export function MotionRoot() {
     const countUp = (el: HTMLElement) => {
       const target = Number(el.dataset.count);
       const start = performance.now();
-      const duration = 900;
+      const duration = 1300;
       const tick = (now: number) => {
         const p = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - p, 3);

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360">
+  <rect width="1200" height="360" fill="#0a0b0d"/>
+  <g transform="translate(60 60) scale(0.46875)">
+    <rect x="8" y="8" width="496" height="496" rx="112" fill="#121418" stroke="#252932" stroke-width="4"/>
+    <g fill="none" stroke="#c8f560" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><path d="M104 360 V160 L165 252 L226 160 V360" /><path d="M416 160 H286 V360 H416 V266 H352" /></g>
+  <g fill="#121418" stroke="#c8f560" stroke-width="10">
+    <circle cx="104" cy="160" r="17"/><circle cx="165" cy="252" r="17"/><circle cx="226" cy="160" r="17"/>
+    <circle cx="286" cy="160" r="17"/><circle cx="286" cy="360" r="17"/><circle cx="416" cy="360" r="17"/>
+  </g>
+  <circle cx="352" cy="266" r="26" fill="#c8f560"/>
+  </g>
+  <text x="352" y="178" font-family="Bricolage Grotesque Variable, Bricolage Grotesque, system-ui, sans-serif" font-weight="600" font-size="92" letter-spacing="-3" fill="#f5f6f7">Mahmoud Gado</text>
+  <text x="356" y="236" font-family="Geist Mono Variable, Geist Mono, ui-monospace, monospace" font-weight="500" font-size="26" letter-spacing="3.5" fill="#a3abb8"><tspan fill="#c8f560" font-weight="700">&gt;_</tspan>  APPLIED AI ENGINEER</text>
+</svg>

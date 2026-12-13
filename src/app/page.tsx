@@ -1,8 +1,8 @@
-import { AskAgent } from "@/components/AskAgent";
 import { ChatWidget } from "@/components/ChatWidget";
 import { Contact, Footer } from "@/components/Contact";
 import { Experience, Lab } from "@/components/Experience";
 import { Hero } from "@/components/Hero";
+import { MobileBar } from "@/components/MobileBar";
 import { MotionRoot } from "@/components/MotionRoot";
 import { Nav } from "@/components/Nav";
 import { Services } from "@/components/Services";
@@ -21,10 +21,10 @@ export default function Home() {
         <Services />
         <Experience />
         <Lab />
-        <AskAgent />
         <Contact />
       </main>
       <Footer />
+      <MobileBar />
       <ChatWidget />
       <MotionRoot />
     </>

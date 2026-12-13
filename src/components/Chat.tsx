@@ -134,7 +134,7 @@ export function ChatPanel({
           <p className="text-xs text-text-2">Answers from the CV and project notes</p>
         </div>
         {onClose ? (
-          <button type="button" onClick={onClose} aria-label="Close chat" className="grid h-10 w-10 cursor-pointer place-items-center rounded-lg text-text-2 hover:bg-surface-2 hover:text-text">
+          <button type="button" onClick={onClose} aria-label="Close chat" className="grid h-10 w-10 cursor-pointer place-items-center rounded text-text-2 hover:bg-surface-2 hover:text-text">
             <Icon name="x" size={18} />
           </button>
         ) : (
@@ -154,7 +154,7 @@ export function ChatPanel({
           <ul className="grid justify-items-start gap-2">
             {suggestions.map((q) => (
               <li key={q}>
-                <button type="button" onClick={() => send(q)} className="cursor-pointer rounded-lg border border-border px-3.5 py-2 text-left text-sm transition-colors hover:border-text-3 hover:bg-surface-2">
+                <button type="button" onClick={() => send(q)} className="cursor-pointer rounded border border-border px-3.5 py-2 text-left text-sm transition-colors hover:border-text-3 hover:bg-surface-2">
                   {q}
                 </button>
               </li>
@@ -202,7 +202,7 @@ export function ChatPanel({
           <ul className="flex flex-wrap gap-2">
             {followUps.map((q) => (
               <li key={q}>
-                <button type="button" onClick={() => send(q)} className="cursor-pointer rounded-lg border border-border px-3 py-2 text-left text-[13px] transition-colors hover:border-text-3 hover:bg-surface-2">
+                <button type="button" onClick={() => send(q)} className="cursor-pointer rounded border border-border px-3 py-2 text-left text-[13px] transition-colors hover:border-text-3 hover:bg-surface-2">
                   {q}
                 </button>
               </li>
@@ -223,7 +223,7 @@ export function ChatPanel({
           autoComplete="off"
           className="min-w-0 flex-1 bg-transparent py-2 text-[15px] outline-none placeholder:text-text-3"
         />
-        <button type="submit" disabled={busy || !value.trim()} aria-label="Send question" className="grid h-11 w-11 flex-none cursor-pointer place-items-center rounded-lg bg-accent text-accent-ink transition-opacity disabled:cursor-default disabled:opacity-40">
+        <button type="submit" disabled={busy || !value.trim()} aria-label="Send question" className="grid h-11 w-11 flex-none cursor-pointer place-items-center rounded bg-accent text-accent-ink transition-opacity disabled:cursor-default disabled:opacity-40">
           <Icon name="arrow-up" size={20} />
         </button>
       </form>
